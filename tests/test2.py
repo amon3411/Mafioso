@@ -34,7 +34,7 @@ async def socket(request):
 async def main():
     app = web.Application()
     app.router.add_get("/ws", socket)
-    app.router.add_get("/", lambda r: web.FileResponse(pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")))
+    app.router.add_get("/", lambda r: web.FileResponse( (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") ))
     runner = web.AppRunner(app); await runner.setup(); await web.TCPSite(runner, "127.0.0.1", 8766).start()
     async with async_playwright() as p:
         b = await p.chromium.launch()

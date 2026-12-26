@@ -6,7 +6,7 @@ from aiohttp import web
 from playwright.async_api import async_playwright
 import test2 as T
 
-PAGE = pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")
+PAGE =  (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") 
 
 AUDIT = """(() => {
   const vis = e => e.getClientRects().length > 0;

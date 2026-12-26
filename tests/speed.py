@@ -12,7 +12,7 @@ async def slow(request):
         await ws.send_json({"message_id":d["message_id"],"result":T.RESULTS.get(d["command"])})
     return ws
 async def main():
-    app=web.Application();app.router.add_get("/ws",slow);app.router.add_get("/",lambda r:web.FileResponse(pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")))
+    app=web.Application();app.router.add_get("/ws",slow);app.router.add_get("/",lambda r:web.FileResponse( (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") ))
     rn=web.AppRunner(app);await rn.setup();await web.TCPSite(rn,"127.0.0.1",8771).start()
     async with async_playwright() as p:
         b=await p.chromium.launch();pg=await b.new_page(viewport={"width":390,"height":780})

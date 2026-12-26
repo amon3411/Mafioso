@@ -5,7 +5,7 @@ from aiohttp import web
 from playwright.async_api import async_playwright
 import test2 as T
 
-PAGE = pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")
+PAGE =  (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") 
 BOOK = {"item_id": "b1", "provider": "internet_archive", "name": "Pride and Prejudice",
         "uri": "internet_archive://audiobook/b1", "media_type": "audiobook", "authors": ["Jane Austen"],
         "duration": 43000, "resume_position_ms": 0,

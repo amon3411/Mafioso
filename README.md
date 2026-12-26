@@ -14,7 +14,7 @@ Music Assistant runs as an add-on in Home Assistant (HA) on the ZBOX at 192.168.
 | `android/res/` | Launcher icon and styles. |
 | `tests/` | Playwright tests (test2/4/5/6, speed). They expect a local stand-in MA server; it is not included. |
 
-Not included on purpose: the signing keystore (`ks.jks`, password was "needledrop"; make a new one),
+Not included on purpose: the signing keystore (`ks.jks`, make your own; do not commit it),
 and `bin/` and `obj/` build outputs. Do not commit the keystore.
 
 ## Where it runs

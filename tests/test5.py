@@ -6,7 +6,7 @@ BOOK={"item_id":"b1","provider":"internet_archive","name":"Pride and Prejudice",
  "metadata":{"description":"<p>Free LibriVox recording.</p>","chapters":[{"position":i+1,"name":f"Chapter {i+1}","start":i*1800,"end":(i+1)*1800} for i in range(6)]}}
 T.RESULTS.update({"music/search":{"audiobooks":[BOOK]},"music/item_by_uri":BOOK,"music/audiobooks/library_items":[{**BOOK,"provider":"library"}],"music/library/add_item":{**BOOK,"provider":"library"},"providers":[{"type":"music","domain":"internet_archive","name":"Internet Archive","instance_id":"internet_archive","available":True}]})
 async def main():
-    app=web.Application();app.router.add_get("/ws",T.socket);app.router.add_get("/",lambda r:web.FileResponse(pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")))
+    app=web.Application();app.router.add_get("/ws",T.socket);app.router.add_get("/",lambda r:web.FileResponse( (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") ))
     rn=web.AppRunner(app);await rn.setup();await web.TCPSite(rn,"127.0.0.1",8770).start()
     async with async_playwright() as p:
         b=await p.chromium.launch();pg=await b.new_page(viewport={"width":390,"height":780});errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))

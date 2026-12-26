@@ -7,7 +7,7 @@ EPS=[{"item_id":f"e{n}","provider":"itunes_podcasts--x","name":f"Episode {n}: a 
       "podcast":POD,"fully_played":n==1,"resume_position_ms":1200000 if n==3 else None,"metadata":{"release_date":f"2026-1{n%3}-0{n}T00:00:00","description":"<p>Show notes for this demo episode.</p>"}} for n in range(1,6)]
 T.RESULTS.update({"music/search":{"tracks":[{**T.TRACKS[0],"provider_mappings":[{"provider_instance":"yt","audio_format":{"content_type":"opus","bit_rate":128}}]},{**T.TRACKS[1],"name":"Lossless song","provider_mappings":[{"provider_instance":"rp","audio_format":{"content_type":"flac","sample_rate":96000,"bit_depth":24}}]}],"podcasts":[POD]},"music/podcasts/podcast_episodes":EPS,"music/podcasts/library_items":[],"music/library/add_item":{**POD,"provider":"library","item_id":"9"}})
 async def main():
-    app=web.Application();app.router.add_get("/ws",T.socket);app.router.add_get("/",lambda r:web.FileResponse(pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")))
+    app=web.Application();app.router.add_get("/ws",T.socket);app.router.add_get("/",lambda r:web.FileResponse( (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") ))
     rn=web.AppRunner(app);await rn.setup();await web.TCPSite(rn,"127.0.0.1",8768).start()
     async with async_playwright() as p:
         b=await p.chromium.launch();pg=await b.new_page(viewport={"width":390,"height":780});errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))

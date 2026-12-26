@@ -5,7 +5,7 @@ import test2 as T
 T.RESULTS.update({"music/item_by_uri":{**T.ALBUMS[0],"year":1997,"metadata":{"label":"Demo Records"}},"music/artists/artist_albums":T.ALBUMS})
 for a in T.ALBUMS: a["artists"]=[{"item_id":"7","provider":"library","name":"Demo Artist","media_type":"artist"}]
 async def main():
-    app=web.Application();app.router.add_get("/ws",T.socket);app.router.add_get("/",lambda r:web.FileResponse(pathlib.Path("C:/Users/Rohan/Documents/CLAUDE/needledrop-export/web/index.html")))
+    app=web.Application();app.router.add_get("/ws",T.socket);app.router.add_get("/",lambda r:web.FileResponse( (pathlib.Path(__file__).resolve().parents[1] / "web/index.html") ))
     rn=web.AppRunner(app);await rn.setup();await web.TCPSite(rn,"127.0.0.1",8772).start()
     async with async_playwright() as p:
         b=await p.chromium.launch();ctx=await b.new_context(viewport={"width":390,"height":780},has_touch=True,is_mobile=True);pg=await ctx.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
