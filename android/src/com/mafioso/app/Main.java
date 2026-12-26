@@ -1,4 +1,4 @@
-package com.needledrop.app;
+package com.mafioso.app;
 import android.app.Activity;import android.os.Bundle;import android.webkit.*;import android.content.Intent;import android.net.Uri;
 import android.Manifest;import android.content.pm.PackageManager;import android.os.Build;
 public class Main extends Activity{

@@ -9,8 +9,8 @@ Music Assistant runs as an add-on in Home Assistant (HA) on the ZBOX at 192.168.
 | Path | What it is |
 |---|---|
 | `web/index.html` | The whole app: HTML, CSS, JS in one file. Source of truth. |
-| `android/src/com/needledrop/app/Main.java` | WebView wrapper. Loads the app URL with `?app=1` (forces phone layout). |
-| `android/AndroidManifest.xml` | Package `com.needledrop.app`, targetSdk 34, versionCode 3 / 1.2. |
+| `android/src/com/mafioso/app/Main.java` | WebView wrapper. Loads the app URL with `?app=1` (forces phone layout). |
+| `android/AndroidManifest.xml` | Package `com.mafioso.app`, targetSdk 34, versionCode 3 / 1.2. |
 | `android/res/` | Launcher icon and styles. |
 | `tests/` | Playwright tests (test2/4/5/6, speed). They expect a local stand-in MA server; it is not included. |
 
