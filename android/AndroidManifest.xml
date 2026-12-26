@@ -5,7 +5,7 @@
  <uses-permission android:name="android.permission.CAMERA"/>
  <uses-feature android:name="android.hardware.camera" android:required="false"/>
  <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
- <application android:label="NeedleDrop" android:icon="@mipmap/ic_launcher" android:theme="@style/T" android:usesCleartextTraffic="true">
+ <application android:label="Mafioso" android:icon="@mipmap/ic_launcher" android:theme="@style/T" android:usesCleartextTraffic="true">
   <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:launchMode="singleTask">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

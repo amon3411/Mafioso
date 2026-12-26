@@ -32,7 +32,7 @@ async def main():
         print(f"test connection: players/all {calls_before}->{calls_after}, toast={await pg.inner_text('#toast')!r}")
 
         # 3. Backup contains preferences but never the token, server or player.
-        await pg.evaluate("localStorage.setItem('lyra.hq','0')")
+        await pg.evaluate("localStorage.setItem('mafioso.hq','0')")
         await pg.locator(".set", has_text="Back up and restore").locator("button").click(); await pg.wait_for_timeout(400)
         text = await pg.locator("#sheet textarea").first.input_value()
         data = json.loads(text)
@@ -40,19 +40,19 @@ async def main():
         await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
 
         # 4. Clearing saved data removes the caches.
-        await pg.evaluate("localStorage.setItem('lyra.lyr',JSON.stringify({k:'x'.repeat(4000)}))")
+        await pg.evaluate("localStorage.setItem('mafioso.lyr',JSON.stringify({k:'x'.repeat(4000)}))")
         size_text = await pg.locator(".set", has_text="Saved data").inner_text()
         await pg.locator(".set", has_text="Saved data").locator("button").click(); await pg.wait_for_timeout(500)
-        print("saved data:", size_text.splitlines()[-1], "| lyrics cache after clear:", await pg.evaluate("localStorage.getItem('lyra.lyr')"))
+        print("saved data:", size_text.splitlines()[-1], "| lyrics cache after clear:", await pg.evaluate("localStorage.getItem('mafioso.lyr')"))
 
         # 5. Restoring applies the pasted values and reloads.
         await pg.locator(".set", has_text="Back up and restore").locator("button").click(); await pg.wait_for_timeout(400)
         await pg.locator("#sheet textarea").nth(1).fill('{"hq":"1"}')
         await pg.click("text=Restore backup"); await pg.wait_for_timeout(300)
-        print("hq after restore:", await pg.evaluate("localStorage.getItem('lyra.hq')"))
+        print("hq after restore:", await pg.evaluate("localStorage.getItem('mafioso.hq')"))
 
         # 6. Diagnostics kept the earlier messages.
-        log = json.loads(await pg.evaluate("localStorage.getItem('lyra.log')||'[]'"))
+        log = json.loads(await pg.evaluate("localStorage.getItem('mafioso.log')||'[]'"))
         print("diagnostics entries:", len(log), "| last:", log[-1]["m"] if log else None)
         await b.close()
     await rn.cleanup()

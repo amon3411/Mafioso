@@ -2,7 +2,7 @@ package com.needledrop.app;
 import android.app.Activity;import android.os.Bundle;import android.webkit.*;import android.content.Intent;import android.net.Uri;
 import android.Manifest;import android.content.pm.PackageManager;import android.os.Build;
 public class Main extends Activity{
- static final String HOME="http://192.168.1.104/local/lyra/index.html?app=1";
+ static final String HOME="http://192.168.1.104/local/mafioso/index.html?app=1";
  static final int CAM_REQ=1742;
  WebView w;
  PermissionRequest camReq;
@@ -21,7 +21,7 @@ public class Main extends Activity{
     if(u.startsWith("http://192.168.1.104"))return false;
     startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));return true;}
    @Override public void onReceivedError(WebView v,int c,String d,String u){
-    v.loadData("<body style='background:#141018;color:#f6f1f8;font:16px sans-serif;padding:32px'><h2>Can't reach your music</h2><p>NeedleDrop needs your home Wi-Fi (or Tailscale). Connect, then tap below.</p><p><a style='color:#ffb454' href='"+HOME+"'>Try again</a></p>","text/html",null);}
+    v.loadData("<body style='background:#141018;color:#f6f1f8;font:16px sans-serif;padding:32px'><h2>Can't reach your music</h2><p>Mafioso needs your home Wi-Fi (or Tailscale). Connect, then tap below.</p><p><a style='color:#ffb454' href='"+HOME+"'>Try again</a></p>","text/html",null);}
   });
   setContentView(w);if(b!=null)w.restoreState(b);else w.loadUrl(HOME);}
  void handlePerm(PermissionRequest request){

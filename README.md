@@ -1,4 +1,4 @@
-# NeedleDrop
+# Mafioso
 
 A Sonos-replacement music app. It is a single-file web app (`web/index.html`) that talks to
 Music Assistant (MA) over WebSocket, plus a thin Android WebView wrapper (`android/`).
@@ -19,7 +19,7 @@ and `bin/` and `obj/` build outputs. Do not commit the keystore.
 
 ## Where it runs
 
-- Deployed copy: `/homeassistant/www/lyra/index.html`, served at `http://192.168.1.104/local/lyra/index.html`.
+- Deployed copy: `/homeassistant/www/mafioso/index.html`, served at `http://192.168.1.104/local/mafioso/index.html`.
 - HA serves `/local` with a 31-day cache. The app has a `const BUILD='<timestamp>'` constant and
   checks for a newer build, so bump BUILD on every release.
 - Phone layout: add `?app=1` to the URL.
@@ -27,7 +27,7 @@ and `bin/` and `obj/` build outputs. Do not commit the keystore.
 ## Deploy the web app
 
 1. Put `web/index.html` into HA with the File editor add-on (`core_configurator`):
-   save it to `/homeassistant/www/lyra/index.html`.
+   save it to `/homeassistant/www/mafioso/index.html`.
 2. Open the URL above in a browser and hard-reload.
 
 ## Music Assistant connection
@@ -55,9 +55,9 @@ dx --dex --output=classes.dex obj        # or d8 --lib $ANDROID_JAR --output . $
 # 4. Package and align
 aapt package -f -M android/AndroidManifest.xml -S android/res -I $ANDROID_JAR -F app.apk
 aapt add app.apk classes.dex
-zipalign -f 4 app.apk NeedleDrop-unsigned.apk
+zipalign -f 4 app.apk Mafioso-unsigned.apk
 # 5. Sign with a keystore you create
-apksigner sign --ks my.jks --out NeedleDrop.apk NeedleDrop-unsigned.apk
+apksigner sign --ks my.jks --out Mafioso.apk Mafioso-unsigned.apk
 ```
 
 `ANDROID_JAR` is the `android.jar` from platform 23 or newer. Installs on Android 15 only because targetSdk is 34.
@@ -71,5 +71,5 @@ apksigner sign --ks my.jks --out NeedleDrop.apk NeedleDrop-unsigned.apk
 
 ## Related
 
-- Vesta (smart-home app, separate repo `amon3411/lumen`) opens NeedleDrop from its speaker button.
+- Vesta (smart-home app, separate repo `amon3411/lumen`) opens Mafioso from its speaker button.
   Version 1.40.0.

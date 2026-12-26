@@ -24,8 +24,8 @@ async def main():
         await pg.goto("http://127.0.0.1:8787/" + pair)
         await w(1000)
         await pg.evaluate("()=>{ window.__realGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); }")
-        token = await pg.evaluate("() => localStorage.getItem('lyra.token')")
-        url = await pg.evaluate("() => localStorage.getItem('lyra.url')")
+        token = await pg.evaluate("() => localStorage.getItem('mafioso.token')")
+        url = await pg.evaluate("() => localStorage.getItem('mafioso.url')")
         hashv = await pg.evaluate("() => location.hash")
         print("pair hash token:", token, "url:", url, "hash:", repr(hashv))
 
@@ -71,13 +71,13 @@ async def main():
           };
         }""")
         await pg.evaluate("()=>scanPair()"); await w(1500)
-        token2 = await pg.evaluate("() => localStorage.getItem('lyra.token')")
+        token2 = await pg.evaluate("() => localStorage.getItem('mafioso.token')")
         stopped = await pg.evaluate("() => window.__stopped > 0")
         sheet_hidden = await pg.evaluate("() => document.getElementById('sheet').hidden")
         print("scan connected token:", token2, "tracks stopped:", stopped, "sheet hidden:", sheet_hidden)
 
                 # 6. Camera stops when sheet closed while scanning.
-        await pg.evaluate("""() => { localStorage.setItem('lyra.token','t'); localStorage.setItem('lyra.url','http://127.0.0.1:8787'); }""")
+        await pg.evaluate("""() => { localStorage.setItem('mafioso.token','t'); localStorage.setItem('mafioso.url','http://127.0.0.1:8787'); }""")
         await pg.reload(); await w(800)
         await pg.evaluate("""() => {
           window.__stopped2 = 0;

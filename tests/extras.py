@@ -32,7 +32,7 @@ async def main():
         # 1. Pin to Home from the tile menu.
         await pg.locator("#main .tile").first.click(button="right"); await pg.wait_for_timeout(400)
         await pg.click("#sheet >> text=Pin to Home"); await pg.wait_for_timeout(600)
-        print("pinned shelf:", await pg.is_visible("#main >> text=Pinned"), "| stored:", len(json.loads(await pg.evaluate("localStorage.getItem('lyra.pins')||'[]'"))))
+        print("pinned shelf:", await pg.is_visible("#main >> text=Pinned"), "| stored:", len(json.loads(await pg.evaluate("localStorage.getItem('mafioso.pins')||'[]'"))))
 
         # 2. Save the queue as a playlist.
         await pg.click("#minimeta"); await pg.wait_for_timeout(400)
@@ -47,7 +47,7 @@ async def main():
         await pg.click("#minimeta"); await pg.wait_for_timeout(400)
         await pg.click("#chapbtn"); await pg.wait_for_timeout(500)
         await pg.click("#sheet >> text=Bookmark this spot"); await pg.wait_for_timeout(400)
-        marks = json.loads(await pg.evaluate("localStorage.getItem('lyra.bookmarks')||'[]'"))
+        marks = json.loads(await pg.evaluate("localStorage.getItem('mafioso.bookmarks')||'[]'"))
         await pg.click("#chapbtn"); await pg.wait_for_timeout(500)
         print("bookmark stored:", [(m["label"], m["pos"]) for m in marks], "| shown in sheet:", await pg.is_visible("#sheet >> text=Bookmarks"))
 
@@ -69,7 +69,7 @@ async def main():
         await pg.click("nav [data-v=home]"); await pg.wait_for_timeout(500)
         await pg.click("[aria-label='Playback settings']"); await pg.wait_for_timeout(700)
         await pg.locator(".set", has_text="Text size").get_by_role("button", name="Large", exact=True).click(); await pg.wait_for_timeout(300)
-        print("text size:", await pg.evaluate("localStorage.getItem('lyra.text')"), "| zoom:", await pg.evaluate("document.documentElement.style.zoom"))
+        print("text size:", await pg.evaluate("localStorage.getItem('mafioso.text')"), "| zoom:", await pg.evaluate("document.documentElement.style.zoom"))
 
         # 7. Stats feed the Most played shelf and the settings summary.
         await pg.evaluate("addStat({title:'Test tune',artist:'Test band'});addStat({title:'Test tune',artist:'Test band'});addStat({title:'Other',artist:'Someone'})")
