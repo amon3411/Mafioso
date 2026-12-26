@@ -68,7 +68,7 @@ async def main():
         await page.click("#sheet >> text=Album info"); await w(); await page.screenshot(path="info.png"); await page.keyboard.press("Escape")
         await page.mouse.click(5,5); await page.click("nav [data-v=home]"); await w()
         await page.click("#dsrc .srcpick"); await page.click("#sheet >> text=Pandora"); await w(); await page.click(".tabs >> text=Albums"); await w(); await page.screenshot(path="desktabs.png")
-        await page.click("#dsrc .srcpick"); await page.click("#sheet >> text=Bitchord"); await w(); print("toast:", await page.inner_text("#toast"))
+        await page.click("#dsrc .srcpick"); await page.click("#sheet >> text=YouTube Music"); await w(); print("toast:", await page.inner_text("#toast"))
         await page.fill("#dq","demo"); await w(900); await page.screenshot(path="desksearch.png")
         await page.click("#main .row", button="right"); await page.click("#sheet >> text=Song radio"); await w()
         await page.click("#main .row .meta"); await w()
