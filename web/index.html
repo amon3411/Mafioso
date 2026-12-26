@@ -449,7 +449,7 @@ const APP_OLD='lyra',APP_KEY='mafioso';
  for(const k of Object.keys(localStorage)){if(k.startsWith(APP_OLD+'.')){const nk=APP_KEY+'.'+k.slice(APP_OLD.length+1);if(localStorage.getItem(nk)==null)localStorage.setItem(nk,localStorage.getItem(k));}}
 }}catch{}})();
 const store={get(k){try{return localStorage.getItem(APP_KEY+'.'+k)}catch{return null}},set(k,v){try{localStorage.setItem(APP_KEY+'.'+k,v)}catch{}}};
-const BUILD='20261225185810';
+const BUILD='20261225191005';
 let ws,seq=0,players={},queues={},pid=store.get('player'),dragging=false,retry,seeking=false,volHold=0,pendingPlay=null;
 const pending=new Map();
 
