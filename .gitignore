@@ -1,0 +1,19 @@
+# build / signing outputs
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+bin/
+obj/
+gen/
+build/
+# local exports
+*.zip
+# test artifacts
+tests/__pycache__/
+tests/shots-iphone/
+tests/*.png
+tests/*.out
+*.bak
+*.pre-polish.bak
