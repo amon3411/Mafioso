@@ -6,8 +6,6 @@
 <meta name="theme-color" content="#121212">
 <meta name="darkreader-lock">
 <meta name="color-scheme" content="dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -48,6 +46,16 @@ h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:22px 0 10px}
 .grip{touch-action:none;cursor:grab}
 .row.drag{background:var(--raise);position:relative;z-index:2}
 .empty{color:var(--dim);padding:24px 0;max-width:46ch}
+.skeleton{padding:10px 0}
+.skrow{display:flex;align-items:center;gap:12px;padding:8px 0}
+.skthumb{width:48px;height:48px;border-radius:8px;background:#ffffff10;flex:none}
+.sklines{flex:1;display:flex;flex-direction:column;gap:8px}
+.skline{height:10px;border-radius:6px;background:linear-gradient(90deg,#ffffff10 25%,#ffffff1d 50%,#ffffff10 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.skline.short{width:45%}
+@keyframes shimmer{to{background-position:-200% 0}}
+.qlabel{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+button{transition:transform .08s ease,opacity .12s ease,background-color .12s ease}
+button:active:not(:disabled){transform:scale(.97)}
 .field{display:block;width:100%;max-width:520px;background:var(--raise);border-radius:8px;padding:12px 14px;margin-bottom:10px}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:4px 0 10px}
 .chips button{padding:9px 16px;border-radius:20px;background:var(--raise);white-space:nowrap;font-size:13px;font-weight:600}
@@ -449,7 +457,7 @@ const APP_OLD='lyra',APP_KEY='mafioso';
  for(const k of Object.keys(localStorage)){if(k.startsWith(APP_OLD+'.')){const nk=APP_KEY+'.'+k.slice(APP_OLD.length+1);if(localStorage.getItem(nk)==null)localStorage.setItem(nk,localStorage.getItem(k));}}
 }}catch{}})();
 const store={get(k){try{return localStorage.getItem(APP_KEY+'.'+k)}catch{return null}},set(k,v){try{localStorage.setItem(APP_KEY+'.'+k,v)}catch{}}};
-const BUILD='20261225191005';
+const BUILD='20261225192240';
 let ws,seq=0,players={},queues={},pid=store.get('player'),dragging=false,retry,seeking=false,volHold=0,pendingPlay=null;
 const pending=new Map();
 
@@ -514,6 +522,7 @@ if(new URLSearchParams(location.search).has('app'))document.documentElement.clas
 const desk=()=>!document.documentElement.classList.contains('app')&&matchMedia('(min-width:900px)').matches;
 const ICON=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 const PLAY=ICON('M7 4l13 8-13 8z'),PAUSE=ICON('M6 5h4v14H6zm8 0h4v14h-4z');
+const BUFFER='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><path d="M12 3a9 9 0 019 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></path></svg>';
 // Where we are: a stack of screens so the phone's back button works.
 let stack=[{v:'home'}],nowOpen=false,viewSeq=0,libTab='playlists';
 const screen_=()=>stack.at(-1);
@@ -523,6 +532,7 @@ function saveWhere(){try{
 }catch{}}
 
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function skeletonRows(n=4){const w=el('div','skeleton');for(let i=0;i<n;i++){const r=el('div','skrow'),l=el('div','sklines');l.append(el('div','skline'),el('div','skline short'));r.append(el('div','skthumb'),l);w.append(r)}return w}
 // Only touch the DOM when the value actually changed; the player re-renders every second.
 const st=(e,s)=>{if(e.textContent!==s)e.textContent=s};
 function img(x,size=512){
@@ -1155,27 +1165,31 @@ const screens={
   const clear=el('button','act','Clear');clear.onclick=()=>{if(qid())call('player_queues/clear',{queue_id:qid()}).then(draw).catch(e=>toast(e.message))};h.append(clear);
   const id=qid(),q=queues[id];
   if(!id)return page.append(el('p','empty','Choose a speaker first.'));
+  page.append(skeletonRows(5));
   const cur=q?.current_index??0,start=Math.max(0,cur-3);
   const list=await call('player_queues/items',{queue_id:id,limit:200,offset:start});
   if(!live())return;
+  page.querySelectorAll('.skeleton').forEach(n=>n.remove());
   if(!list.length)return page.append(el('p','empty','The queue is empty.'));
   // Songs already buffered by the speaker cannot be moved or removed.
   const locked=Math.max(q?.index_in_buffer??-1,q?.current_index??-1),box=el('div');page.append(box);
-  box.append(...list.map((it,i)=>{
+  let labelledNow=false,labelledNext=false;
+  list.forEach((it,i)=>{
    const abs=start+i,r=el('div','row'),m=el('button','meta'),d=el('div');
    d.append(el('div','t',it.name),el('div','s',it.duration?fmt(it.duration):''));m.append(thumb(it),d);r.append(m);
    m.onclick=()=>run('player_queues/play_index',{queue_id:id,index:it.queue_item_id});
-   if(abs===q?.current_index)r.classList.add('cur');
+   if(abs===q?.current_index){r.classList.add('cur'); if(!labelledNow){box.append(el('div','qlabel','Now playing')); labelledNow=true;}}
+   else if(labelledNow&&!labelledNext && abs>q?.current_index){box.append(el('div','qlabel','Up next')); labelledNext=true;}
    r.dataset.id=it.queue_item_id;
    if(abs>locked){
     r.dataset.move='1';
-    const del=el('button','act','✕');del.setAttribute('aria-label','Remove');
+    const del=el('button','act','\u00d7');del.setAttribute('aria-label','Remove');
     del.onclick=()=>call('player_queues/delete_item',{queue_id:id,item_id_or_index:it.queue_item_id}).then(draw).catch(e=>toast(e.message));
-    const grip=el('button','act grip','≡');grip.setAttribute('aria-label','Drag to reorder');grip.onpointerdown=e=>drag(e,r,id,grip);
+    const grip=el('button','act grip','\u2261');grip.setAttribute('aria-label','Drag to reorder');grip.onpointerdown=e=>drag(e,r,id,grip);
     r.append(del,grip);
    }
-   return r;
-  }));
+   box.append(r);
+  });
  }
 };
 function saveQueue(){
@@ -1575,7 +1589,8 @@ function render(){
  bg($('art'),art);bg($('miniart'),art);
  $('deck').classList.toggle('playing',on);
  $('mini').hidden=!p;
- ['play','miniplay','dplay'].forEach(i=>{$(i).innerHTML=on?PAUSE:PLAY;$(i).disabled=!p});
+ const loading=p?.playback_state==='buffering'||q?.state==='loading';
+ ['play','miniplay','dplay'].forEach(i=>{$(i).innerHTML=loading?BUFFER:(on?PAUSE:PLAY);$(i).disabled=!p;$(i).setAttribute('aria-busy',loading?'true':'false');});
  ['prev','next','mininext','dprev','dnext'].forEach(i=>$(i).disabled=!p);
  $('shuffle').className=$('dshuffle').className=q?.shuffle_enabled?'on':'';
  $('repeat').className=$('drepeat').className=q&&q.repeat_mode!=='off'?'on':'';
